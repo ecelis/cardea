@@ -35,7 +35,10 @@ if !g:is_retro_mode
         Plug 'itchyny/lightline.vim'
 
         " Navigation
-        Plug 'junegunn/fzf', { 'do': { -> fzf#install() } }
+        " Run the installer from the plugin directory: on first install,
+        " fzf#install() may come from the distro's fzf.vim (e.g. the fzf
+        " RPM's /usr/share/vim/vimfiles), which has no install script.
+        Plug 'junegunn/fzf', { 'do': './install --bin' }
         Plug 'junegunn/fzf.vim'
         Plug 'preservim/nerdtree'
 
